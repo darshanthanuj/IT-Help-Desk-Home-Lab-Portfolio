@@ -1,0 +1,133 @@
+
+# Project 6 — Linux Server Administration & Secure Public Web Hosting
+
+**Darshan Thanuj Hettiarachchi | Personal Infrastructure Lab | December 2026**
+
+## Overview
+
+I repurposed an unused Intel Core i5 laptop into an Ubuntu Server and deployed a publicly accessible professional portfolio using Nginx and Cloudflare Tunnel.
+
+The objective was to practise Linux administration, networking, secure remote access, deployment and systematic troubleshooting in a real home-lab environment.
+
+**Live portfolio:** https://darshanthanuj.com
+
+## Network Architecture
+
+```mermaid
+flowchart TD
+    V[Internet Visitors] -->|HTTPS| C[Cloudflare Edge and DNS]
+    T[Cloudflared on Ubuntu] -->|Outbound Encrypted Tunnel| C
+    T -->|HTTP Loopback| N[Nginx Web Server]
+    N --> F[Static Portfolio Files]
+    W[Windows Administration PC] -->|SSH and SCP over LAN| T
+```
+
+The tunnel is initiated outbound by the server. No inbound router port forwarding was configured.
+
+Public HTTPS terminates at Cloudflare, while the local origin uses HTTP on loopback. SSH access is restricted to the local network.
+
+## Technologies Used
+
+- Ubuntu Server
+- Netplan
+- DHCP and DNS
+- OpenSSH
+- Ed25519 SSH key authentication
+- UFW Firewall
+- Systemd
+- Unattended Upgrades
+- Nginx Web Server
+- Cloudflare Tunnel
+- HTML and CSS
+- SCP
+- Curl
+- SHA-256
+
+## Implementation
+
+### 1. Ubuntu Server Installation and Network Configuration
+
+Installed Ubuntu Server on a spare laptop and resolved Wi-Fi configuration issues using Netplan.
+
+### 2. IP Address Reservation
+
+Reserved the server address through the router and verified network connectivity after restarting the server.
+
+### 3. Secure Remote Administration
+
+Established SSH access from Windows, generated an Ed25519 SSH key and disabled password authentication and root SSH login after successfully testing key-based authentication.
+
+### 4. Firewall Configuration
+
+Configured UFW to deny unsolicited incoming traffic while allowing SSH and HTTP access from the local subnet only.
+
+### 5. Server Maintenance and Continuous Operation
+
+Enabled automatic security updates and configured laptop lid-close behaviour to support continuous server operation.
+
+### 6. Nginx Web Server Installation
+
+Installed Nginx and deployed static website files using SCP.
+
+### 7. Domain and Cloudflare Tunnel Configuration
+
+Registered a custom domain and configured a named Cloudflare Tunnel pointing to the local Nginx service.
+
+Established public HTTPS accessibility without configuring inbound port forwarding on the home router.
+
+### 8. Website Deployment and Version Management
+
+Backed up the original website and deployed a revised responsive professional portfolio.
+
+### 9. Website Troubleshooting
+
+Investigated public website styling issues using HTTP response headers, SHA-256 comparisons and cache busting.
+
+## Troubleshooting Highlights
+
+| Issue | Investigation | Resolution |
+| --- | --- | --- |
+| Wi-Fi and DHCP failure | Checked network interfaces and Netplan configuration | Corrected interface mapping and YAML configuration, then applied DHCP settings |
+| Temporary tunnel rate limit | Cloudflare Quick Tunnel returned HTTP 429 | Configured a named tunnel and custom domain |
+| Public website styling differed from local website | Compared CSS hashes and HTTP headers. Cache purge alone did not resolve the issue | Implemented a versioned stylesheet URL and verified the public website layout |
+
+## Project Validation
+
+- Successfully tested SSH key-based authentication.
+- Verified local website accessibility.
+- Verified public HTTPS accessibility.
+- Tested the website using mobile data.
+- Confirmed international accessibility from Sri Lanka.
+- Verified matching local and public CSS hashes during troubleshooting.
+
+## Security and Limitations
+
+Credentials and private network identifiers have been deliberately omitted from this public documentation.
+
+Configuration examples in the accompanying project document are sanitised rather than raw configuration exports.
+
+This project represents a personal infrastructure lab rather than enterprise production experience.
+
+Website availability depends on home power, internet connectivity and hardware reliability. No uptime SLA, penetration test or disaster recovery test is claimed.
+
+## Skills Developed
+
+- Linux server administration
+- Linux service management
+- Network connectivity troubleshooting
+- DHCP and DNS configuration
+- Secure remote administration
+- SSH key-based authentication
+- Server security hardening
+- Firewall configuration
+- Web server administration
+- Cloudflare Tunnel configuration
+- Website deployment
+- Website version management
+- Cache troubleshooting
+- Systematic technical troubleshooting
+- Technical documentation
+
+## Detailed Project Documentation
+
+[Project 6 — Technical Walkthrough (PDF)](Project-6-Linux-Server.pdf)
